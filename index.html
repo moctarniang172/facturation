@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b5d8a">
+  <title>Générateur de factures</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar"><h1>Nouvelle facture</h1></header>
+
+  <main class="layout">
+    <section class="panel" aria-label="Formulaire">
+      <div class="row2">
+        <div class="field"><label for="numero">Numéro</label><input id="numero" type="text"></div>
+        <div class="field"><label for="date">Date</label><input id="date" type="date"></div>
+      </div>
+      <div class="field"><label for="client">Nom du client</label>
+        <input id="client" type="text" autocomplete="off" placeholder="Ex : Fatou Diop"></div>
+      <div class="field"><label for="tel">Téléphone du client (facultatif)</label>
+        <input id="tel" type="tel" inputmode="tel" autocomplete="off"></div>
+
+      <h2>Poissons</h2>
+      <div id="lignes"></div>
+      <button type="button" id="ajouter" class="btn secondary">+ Ajouter un poisson</button>
+
+      <div class="total-bar"><span>Total</span><strong id="totalForm">0 FCFA</strong></div>
+      <div class="actions">
+        <button type="button" id="partager" class="btn primary">Générer et partager</button>
+        <button type="button" id="telecharger" class="btn secondary">Télécharger le PDF</button>
+      </div>
+      <p id="message" class="message" role="status"></p>
+    </section>
+
+    <section class="preview" aria-label="Aperçu de la facture">
+      <h2>Aperçu</h2>
+      <article class="facture">
+        <div class="f-head">
+          <img id="fLogo" class="f-logo" alt="Logo">
+          <div class="f-ent">
+            <strong id="fNom"></strong>
+            <span id="fTel"></span><span id="fAdr"></span><span id="fInfos"></span>
+          </div>
+          <div class="f-meta"><h3>FACTURE</h3><span id="fNum"></span><span id="fDate"></span></div>
+        </div>
+        <div class="f-client"><small>FACTURÉ À</small><strong id="fClient"></strong><span id="fClientTel"></span></div>
+        <div class="f-scroll">
+          <table>
+            <thead><tr><th>Désignation</th><th>Qté (kg)</th><th>Prix/kg</th><th>Montant</th></tr></thead>
+            <tbody id="fLignes"></tbody>
+          </table>
+        </div>
+        <div class="f-total"><span>TOTAL</span><strong id="fTotal"></strong></div>
+        <p class="f-pied" id="fPied"></p>
+      </article>
+    </section>
+  </main>
+
+  <datalist id="poissons"></datalist>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
